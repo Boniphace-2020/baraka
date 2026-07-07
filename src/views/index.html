@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baraka — Subscription Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #e0e7ff;
+      --accent: #06b6d4;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --gray-900: #0f172a;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow: 0 4px 6px rgba(0,0,0,0.05), 0 10px 15px rgba(0,0,0,0.05);
+      --shadow-lg: 0 20px 25px rgba(0,0,0,0.05), 0 8px 10px rgba(0,0,0,0.05);
+    }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--gray-800);
+      background: var(--gray-50);
+      overflow-x: hidden;
+    }
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 48px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .nav .logo {
+      font-size: 22px; font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav .links { display: flex; align-items: center; gap: 24px; }
+    .nav .links a {
+      text-decoration: none; color: var(--gray-600);
+      font-weight: 500; font-size: 14px; transition: color 0.2s;
+    }
+    .nav .links a:hover { color: var(--gray-900); }
+    .nav .links a.btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 10px 24px; border-radius: 8px;
+      font-weight: 600; font-size: 14px;
+      box-shadow: var(--shadow-sm); transition: all 0.2s;
+    }
+    .nav .links a.btn:hover {
+      box-shadow: var(--shadow); transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 140px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--primary-light); color: var(--primary-dark);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 13px; font-weight: 600; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 56px; font-weight: 800;
+      line-height: 1.1; margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--gray-900) 0%, var(--gray-600) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 18px; color: var(--gray-500);
+      max-width: 520px; margin: 0 auto 32px; line-height: 1.6;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 14px 32px; border-radius: 10px;
+      text-decoration: none; font-weight: 600; font-size: 16px;
+      box-shadow: 0 4px 14px rgba(99,102,241,0.3);
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { box-shadow: 0 6px 20px rgba(99,102,241,0.4); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: var(--gray-700); padding: 14px 32px;
+      border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px;
+      border: 1px solid var(--gray-200); transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--gray-300); box-shadow: var(--shadow-sm); }
+
+    .pricing { padding: 40px 24px 80px; }
+    .pricing-header { text-align: center; margin-bottom: 48px; }
+    .pricing-header h2 { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
+    .pricing-header p { color: var(--gray-500); font-size: 16px; }
+    .pricing-grid {
+      display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+      max-width: 1040px; margin: 0 auto;
+    }
+    .card {
+      background: #fff; border-radius: var(--radius-lg);
+      padding: 40px 32px; width: 310px;
+      border: 1px solid var(--gray-200);
+      transition: all 0.3s; position: relative;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-lg); transform: translateY(-4px);
+      border-color: var(--gray-300);
+    }
+    .card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 1px rgba(99,102,241,0.1), var(--shadow);
+    }
+    .card.featured::before {
+      content: 'Popular'; position: absolute; top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 4px 20px; border-radius: 100px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.3px;
+    }
+    .card .plan-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .card .plan-desc { font-size: 14px; color: var(--gray-500); margin-bottom: 20px; }
+    .card .price {
+      font-size: 40px; font-weight: 800; margin-bottom: 4px;
+    }
+    .card .price span { font-size: 16px; font-weight: 500; color: var(--gray-400); }
+    .card .price-note { font-size: 13px; color: var(--gray-400); margin-bottom: 24px; }
+    .card ul { list-style: none; margin-bottom: 28px; }
+    .card ul li {
+      padding: 8px 0; font-size: 14px; color: var(--gray-600);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .card ul li::before {
+      content: ''; width: 18px; height: 18px;
+      background: var(--primary-light); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .card ul li::after {
+      content: '✓'; position: absolute; font-size: 11px;
+      color: var(--primary); margin-left: 3px;
+    }
+    .card ul li { position: relative; padding-left: 28px; }
+    .card ul li::before {
+      content: '✓'; position: absolute; left: 0; top: 8px;
+      width: 20px; height: 20px;
+      background: var(--primary-light); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: var(--primary); font-weight: 700;
+    }
+    .card button {
+      width: 100%; padding: 12px; border: none; border-radius: 8px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .card .btn-primary-action {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; box-shadow: 0 2px 8px rgba(99,102,241,0.2);
+    }
+    .card .btn-primary-action:hover { box-shadow: 0 4px 12px rgba(99,102,241,0.3); }
+    .card .btn-secondary-action {
+      background: var(--gray-100); color: var(--gray-700);
+    }
+    .card .btn-secondary-action:hover { background: var(--gray-200); }
+
+    .features { padding: 80px 24px; background: #fff; }
+    .features h2 {
+      text-align: center; font-size: 36px; font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .features > p { text-align: center; color: var(--gray-500); margin-bottom: 48px; }
+    .features-grid {
+      display: flex; justify-content: center; gap: 48px;
+      flex-wrap: wrap; max-width: 900px; margin: 0 auto;
+    }
+    .feature {
+      width: 260px; text-align: center; padding: 32px 24px;
+      border-radius: var(--radius); transition: all 0.3s;
+    }
+    .feature:hover { background: var(--gray-50); }
+    .feature .icon {
+      width: 56px; height: 56px; border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--primary-light), #f0f4ff);
+    }
+    .feature h4 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .feature p { font-size: 14px; color: var(--gray-500); line-height: 1.6; }
+
+    .footer {
+      text-align: center; padding: 32px 24px;
+      color: var(--gray-400); font-size: 14px;
+      border-top: 1px solid var(--gray-200);
+    }
+    @media (max-width: 768px) {
+      .nav { padding: 16px 20px; }
+      .hero h1 { font-size: 36px; }
+      .hero { padding: 120px 20px 40px; }
+      .pricing-grid { flex-direction: column; align-items: center; }
+      .card { width: 100%; max-width: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">Baraka</div>
+    <div class="links">
+      <a href="/login">Sign In</a>
+      <a href="/signup" class="btn">Get Started</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">&#9889; Powered by Stripe</div>
+    <h1>Simple Subscription<br>Management</h1>
+    <p>Start, pause, and manage your subscriptions with ease. Everything is automated and secure.</p>
+    <div class="hero-actions">
+      <a href="/signup" class="btn-primary">Get Started Free &rarr;</a>
+      <a href="#pricing" class="btn-secondary">View Pricing</a>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="pricing-header">
+      <h2>Simple, transparent pricing</h2>
+      <p>Choose the plan that fits your needs. No hidden fees.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-desc">For individuals</div>
+        <div class="price">$9<span>/month</span></div>
+        <div class="price-note">Billed monthly</div>
+        <ul>
+          <li>1 subscription</li>
+          <li>Basic analytics</li>
+          <li>Email support</li>
+          <li>1 team member</li>
+        </ul>
+        <button class="btn-secondary-action" onclick="window.location='/signup'">Get Started</button>
+      </div>
+      <div class="card featured">
+        <div class="plan-name">Professional</div>
+        <div class="plan-desc">For small teams</div>
+        <div class="price">$29<span>/month</span></div>
+        <div class="price-note">Billed monthly</div>
+        <ul>
+          <li>5 subscriptions</li>
+          <li>Advanced analytics</li>
+          <li>Priority support</li>
+          <li>API access</li>
+          <li>5 team members</li>
+        </ul>
+        <button class="btn-primary-action" onclick="window.location='/signup'">Get Started</button>
+      </div>
+      <div class="card">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-desc">For large teams</div>
+        <div class="price">$99<span>/month</span></div>
+        <div class="price-note">Billed monthly</div>
+        <ul>
+          <li>Unlimited subscriptions</li>
+          <li>Custom analytics</li>
+          <li>24/7 support</li>
+          <li>API &amp; webhooks</li>
+          <li>Custom integrations</li>
+          <li>Unlimited team members</li>
+        </ul>
+        <button class="btn-secondary-action" onclick="window.location='/signup'">Contact Sales</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Everything you need</h2>
+    <p>Manage your subscriptions like a pro.</p>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="icon">&#x21BB;</div>
+        <h4>Auto-renewals</h4>
+        <p>Never miss a payment with automatic billing and smart notifications.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">&#x1F4CA;</div>
+        <h4>Dashboard</h4>
+        <p>View all your subscriptions in one place with real-time status updates.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">&#x1F512;</div>
+        <h4>Secure</h4>
+        <p>Powered by Stripe with bank-level security and encryption.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    &copy; 2026 Baraka. All rights reserved.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Success — Baraka</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --gray-50: #f8fafc;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --radius: 16px;
+      --shadow-lg: 0 20px 25px rgba(0,0,0,0.05), 0 8px 10px rgba(0,0,0,0.03);
+    }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--gray-50);
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; padding: 24px;
+    }
+    .card {
+      background: #fff; padding: 56px 48px; border-radius: var(--radius);
+      box-shadow: var(--shadow-lg); text-align: center;
+      border: 1px solid var(--gray-200);
+      max-width: 420px; width: 100%;
+    }
+    .checkmark {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--success-bg);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .checkmark svg { width: 36px; height: 36px; stroke: var(--success); stroke-width: 3; fill: none; }
+    h1 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+    p { color: var(--gray-500); margin-bottom: 28px; font-size: 15px; line-height: 1.5; }
+    a {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 12px 28px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 15px;
+      transition: all 0.2s;
+    }
+    a:hover { box-shadow: 0 4px 12px rgba(99,102,241,0.3); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="checkmark">
+      <svg viewBox="0 0 24 24"><polyline points="4,12 9,17 20,6"/></svg>
+    </div>
+    <h1>Subscription Active!</h1>
+    <p>Your subscription has been created successfully. You can manage it from your dashboard.</p>
+    <a href="/dashboard">Go to Dashboard &rarr;</a>
+  </div>
+</body>
+</html>
